@@ -180,7 +180,7 @@ footer {
 <div class="container">
 
 <h1>Privacy Policy</h1>
-<p class="last-updated">Last updated: April 29, 2026</p>
+<p class="last-updated">Last updated: December 7, 2026. For people already using BAM, these changes take effect on December 21, 2026, 14 days after we emailed notice.</p>
 
 <p>Penni Tech LLC ("we", "us", "our") operates the website <a href="https://penni-tech.com">penni-tech.com</a>, the BAM Dashboard platform at <a href="https://bam.penni-tech.com">bam.penni-tech.com</a>, and related services including AI Solutions consulting and TradeVision AI (collectively, the "Services"). This Privacy Policy describes how we collect, use, store, and protect your information when you use our Services.</p>
 
@@ -202,6 +202,9 @@ footer {
 <ul>
   <li><strong>Email (IMAP):</strong> If you connect your email account to BAM, we access your email inbox via IMAP to classify and display messages within the dashboard. We store email metadata (sender, subject, date, classification) and message content locally in your isolated tenant database. We do not share your email content with any third party except as described in "AI Processing" below.</li>
   <li><strong>QuickBooks Online:</strong> If you connect your QuickBooks account, we access your customer, invoice, and bill data through Intuit's OAuth 2.0 API. We store a read-only copy of this data in your tenant database for display within BAM. We do not modify your QuickBooks data without your explicit action. You can disconnect QuickBooks at any time from the Integrations page.</li>
+  <li><strong>Bank accounts (Plaid):</strong> If you connect a bank account, BAM uses Plaid Inc. to connect it. Plaid collects your bank sign-in through its own window and gives BAM your account names, the last four digits of each account number, balances and transactions. BAM never sees or stores your bank password. This data is stored in your business's own separate database, to show balances and to match payments to invoices and bills. Plaid handles your data under the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank">Plaid End User Privacy Policy</a>. You can disconnect a bank at any time from the Bank page; disconnecting ends the connection with Plaid. BAM's own AI jobs never send your bank-connection data to an AI company. If you connect an AI chat app to BAM (section 2), that app can read your bank balances and transactions when you ask it to.</li>
+  <li><strong>Phone calls:</strong> If your business uses BAM's receptionist, BAM handles calls through Twilio Inc. BAM keeps a record of each call: the phone numbers, the time and a written summary. The receptionist understands callers with the help of an AI service from Groq, Inc.</li>
+  <li><strong>Payments (Stripe):</strong> If your business lets customers pay invoices online, payments are made through Stripe, Inc. BAM never sees or stores card numbers; Stripe collects them on its own page. BAM never holds your money: payments go straight to your business's own Stripe account.</li>
 </ul>
 
 <h3>Information collected automatically</h3>
@@ -214,10 +217,23 @@ footer {
 
 <ul>
   <li><strong>To provide the Services:</strong> We use your data to operate BAM Dashboard, classify your emails, detect bills, display your business information, and sync with connected services like QuickBooks.</li>
-  <li><strong>AI processing:</strong> We use Anthropic's Claude API to classify emails, detect bill amounts, suggest service rates, and analyze business information during onboarding. When we send data to the AI for processing, we send only the minimum necessary content (e.g., email subject and sender for classification). Anthropic does not retain data sent through their API for model training. See <a href="https://www.anthropic.com/privacy" target="_blank">Anthropic's privacy policy</a> for details.</li>
+  <li><strong>AI processing:</strong> BAM uses artificial intelligence to sort email, summarize documents and projects, tag notes, answer your questions about your business and draft replies, estimates and messages for you to approve. Each job runs in one of two ways:
+    <ul>
+      <li><strong>On BAM's own computer.</strong> By default every job that reads your business's data runs on an AI model on BAM's own server. That data does not leave BAM.</li>
+      <li><strong>On a paid AI service, only if you choose it.</strong> For these named jobs your business can choose a faster, stronger AI service from Anthropic, PBC (Claude): email sorting, project summaries, document summaries, tags for notes and documents, the BAM assistant, and the setup conversation. No other job that reads your business's data may use it. Before anything is sent, BAM removes card numbers, Social Security numbers, and bank account and routing numbers (and any other nine-digit number, because those cannot be told apart from them). Pictures and bank-connection data are not sent. Anthropic deletes what it receives within 30 days. It may keep a request its automated safety systems flag for up to 2 years. It does not use this data to train its models without our express permission, and we do not give it. BAM never sends your business's data through Anthropic's discounted overnight processing, which keeps requests for 29 days. You can switch any job back to BAM's own computer at any time on the Integrations page.</li>
+      <li>Public pages, such as your website when BAM reads it during setup, may be read with the paid service, since they are already public.</li>
+    </ul>
+    AI can be wrong. BAM shows you what it drafted and asks before anything is sent, paid or changed.</li>
+  <li><strong>Using BAM from AI chat apps (ChatGPT, Claude and others):</strong> You can connect BAM to an AI chat app you use, such as ChatGPT (OpenAI) or Claude (Anthropic). This happens only if you choose it: you sign in to BAM and press "Allow" on a screen that lists what the app will be able to read. Once connected, when you ask the chat app a question about your business, it asks BAM, and BAM sends the information needed to answer. That is only what your BAM account can see. It may include customers, jobs, estimates, invoices, bills, the full text of emails and documents, bank balances and transactions, and QuickBooks records. Account and card numbers inside documents and emails are masked before they are sent.
+    <ul>
+      <li>That information goes to the company that runs the chat app and is handled under its terms and privacy policy, not ours. Penni Tech does not control what it does with it. Check your chat app's settings, for example whether your chats may be used to train its models.</li>
+      <li>Connected chat apps can read but cannot change, send or delete anything in BAM. If you also tick "let it suggest improvements" on the Allow screen, the chat app may suggest a document's summary, where it is filed, or a fact such as an expiry date. A suggestion changes nothing until someone at your business accepts it in BAM, and BAM records which chat app made it.</li>
+      <li>A connection lasts until you or your business owner disconnect it on BAM's Integrations page. It stops at once if you leave the team or lose access. Sign-in tokens last one hour and are renewed automatically while you keep using the app.</li>
+      <li>BAM records when a chat app asked, which kind of question it was and who it was for, to keep the service secure. It does not record what was in the answer.</li>
+    </ul></li>
   <li><strong>To communicate with you:</strong> We use your email address to send account invitations, password setup links, and administrative notifications related to your account. We use Resend as our email delivery service.</li>
   <li><strong>To process access requests:</strong> We review access request form submissions to evaluate and onboard new users.</li>
-  <li><strong>Address autocomplete:</strong> We use the Google Maps API to provide address autocomplete in the client, project, and onboarding forms. Google's terms apply to this feature. See <a href="https://policies.google.com/privacy" target="_blank">Google's privacy policy</a>.</li>
+  <li><strong>Address autocomplete:</strong> We use LocationIQ (Unwired Labs) to suggest addresses in the client, project and onboarding forms.</li>
 </ul>
 
 <h2>3. How We Store and Protect Your Data</h2>
@@ -235,20 +251,30 @@ footer {
 </ul>
 
 <h3>Data location</h3>
-<p>Your data is stored on infrastructure operated by Penni Tech LLC in the United States. We do not transfer your data outside the United States except as necessary to communicate with third-party APIs (Anthropic, Google Maps, Intuit, Resend) that may process data in various locations.</p>
+<p>Your business's data is stored on Penni Tech's own servers in the United States, each business in its own separate database. Nightly backups are kept for 14 days, on Penni Tech's own equipment. Outside services you connect (listed in section 4) process data in their own locations under their own policies.</p>
 
 <h2>4. Third-Party Services</h2>
 
 <p>We integrate with the following third-party services to provide our platform. Each has its own privacy policy:</p>
 
 <ul>
-  <li><strong>Anthropic (Claude API):</strong> AI email classification, bill detection, business analysis. <a href="https://www.anthropic.com/privacy" target="_blank">Privacy policy</a></li>
-  <li><strong>Intuit (QuickBooks Online API):</strong> Accounting data sync (customers, invoices, bills). <a href="https://www.intuit.com/privacy/" target="_blank">Privacy policy</a></li>
-  <li><strong>Google (Maps JavaScript API, Places API):</strong> Address autocomplete. <a href="https://policies.google.com/privacy" target="_blank">Privacy policy</a></li>
-  <li><strong>Resend:</strong> Transactional email delivery (invitations, notifications). <a href="https://resend.com/legal/privacy-policy" target="_blank">Privacy policy</a></li>
-  <li><strong>Cloudflare:</strong> DNS management and traffic routing. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Privacy policy</a></li>
-  <li><strong>Formspree:</strong> Contact form submissions on penni-tech.com. <a href="https://formspree.io/legal/privacy-policy" target="_blank">Privacy policy</a></li>
+  <li><strong>Anthropic, PBC:</strong> AI for named jobs, only if your business chooses it (section 2). <a href="https://www.anthropic.com/legal/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Groq, Inc.:</strong> Understanding callers for the receptionist. <a href="https://groq.com/privacy-policy/" target="_blank">Privacy policy</a></li>
+  <li><strong>Twilio Inc.:</strong> Phone calls. <a href="https://www.twilio.com/legal/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Cal.com, Inc.:</strong> Booking appointments the receptionist takes. <a href="https://cal.com/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Plaid Inc.:</strong> Bank connections. <a href="https://plaid.com/legal/" target="_blank">Privacy policy</a></li>
+  <li><strong>Stripe, Inc.:</strong> Online invoice payments. <a href="https://stripe.com/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Intuit Inc.:</strong> QuickBooks Online connection. <a href="https://www.intuit.com/privacy/statement/" target="_blank">Privacy policy</a></li>
+  <li><strong>Google LLC:</strong> Gmail and Google Calendar connections, Google sign-in, Google Drive file picker, Google Analytics connection. <a href="https://policies.google.com/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Meta Platforms, Inc.:</strong> "Continue with Facebook" sign-in. <a href="https://www.facebook.com/privacy/policy/" target="_blank">Privacy policy</a></li>
+  <li><strong>LocationIQ (Unwired Labs):</strong> Address suggestions. <a href="https://locationiq.com/privacy" target="_blank">Privacy policy</a></li>
+  <li><strong>Resend:</strong> Account emails (invitations, password resets, summaries). <a href="https://resend.com/legal/privacy-policy" target="_blank">Privacy policy</a></li>
+  <li><strong>Cloudflare, Inc.:</strong> Website addresses and traffic routing. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Privacy policy</a></li>
+  <li><strong>Formspree:</strong> The contact form on penni-tech.com. <a href="https://formspree.io/legal/privacy-policy/" target="_blank">Privacy policy</a></li>
+  <li><strong>OpenAI and other chat app companies:</strong> Only if you connect their app to BAM, under their own policies.</li>
 </ul>
+
+<p>Your email provider (Gmail, Outlook, Zoho or another) is connected only if you connect it, and is handled under that provider's policy.</p>
 
 <p>We do not sell, rent, or share your personal information with any third party for marketing or advertising purposes.</p>
 
@@ -256,8 +282,11 @@ footer {
 
 <ul>
   <li><strong>Active accounts:</strong> We retain your data for as long as your BAM account is active.</li>
-  <li><strong>Deleted accounts:</strong> When your account is deleted (by you or by the administrator), your isolated database and all associated data are permanently removed from our systems.</li>
+  <li><strong>Deleted accounts:</strong> When your account is deleted (by you or by the administrator), your isolated database and all associated data are permanently removed from our live systems, and from backups as described below.</li>
   <li><strong>Access requests:</strong> We retain access request submissions for up to 12 months for record-keeping, then delete them.</li>
+  <li><strong>Backups:</strong> A deleted account's data is removed from the live system at once and from backups within 14 days, when the oldest backup is replaced.</li>
+  <li><strong>Calls:</strong> Kept while your account is active, so your business has a record of what was said.</li>
+  <li><strong>AI processing:</strong> See section 2 for how long Anthropic keeps what it receives.</li>
   <li><strong>Contact form submissions:</strong> Form submissions via Formspree are retained according to Formspree's data retention policy.</li>
 </ul>
 
